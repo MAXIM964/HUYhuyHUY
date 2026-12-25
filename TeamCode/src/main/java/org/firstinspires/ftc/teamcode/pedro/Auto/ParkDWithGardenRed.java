@@ -13,7 +13,6 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -23,7 +22,7 @@ import org.firstinspires.ftc.teamcode.pedro.TeleOp.Flower;
 import org.firstinspires.ftc.teamcode.pedro.TeleOp.Intake;
 
 @Autonomous(name = "ParkDWithGarden")
-public class ParkDWithGarden extends OpMode {
+public class ParkDWithGardenRed extends OpMode {
 
     private Follower follower;
     private MainAutoShoot shooter;

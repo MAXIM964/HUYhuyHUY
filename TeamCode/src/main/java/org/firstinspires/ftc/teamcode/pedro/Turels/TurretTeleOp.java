@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.pedro.Turels;
 
 import com.pedropathing.math.Pose;
@@ -15,6 +16,7 @@ public class TurretTeleOp {
             HardwareMap hardwareMap,
             Koleska koleska
     ) {
+
         this.koleska = koleska;
         turret = new TR(hardwareMap);
     }
@@ -23,31 +25,12 @@ public class TurretTeleOp {
             boolean yButton,
             Telemetry telemetry
     ) {
+
         Pose pose = koleska.getPose();
 
         turret.update(pose, yButton);
 
         turret.debug(telemetry);
-
-        telemetry.addData(
-                "Cluster Visible",
-                TR.cameraVisible
-        );
-
-        telemetry.addData(
-                "Cluster Tag Count",
-                TR.detectedTagCount
-        );
-
-        telemetry.addData(
-                "Cluster TX",
-                TR.cameraTx
-        );
-
-        telemetry.addData(
-                "Camera Correction",
-                TR.appliedCameraCorrection
-        );
     }
 
     public boolean ready() {

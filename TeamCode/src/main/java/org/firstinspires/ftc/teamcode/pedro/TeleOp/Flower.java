@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Flower {
     Servo servo1, servo2;
 
-    public double currentPosition1 = 0.5;
-    public double currentPosition2 = 0.5;
+    public double currentPosition1 = 0.6;
+    public double currentPosition2 = 0.6;
 
     double targetPosition1 = 0.0;
     double targetPosition2 = 0.0;
@@ -28,8 +28,8 @@ public class Flower {
 
     public void drive(boolean sost) {
         if (sost) {
-            targetPosition1 = 0.5;
-            targetPosition2 = 0.5;
+            targetPosition1 = 0.6;
+            targetPosition2 = 0.6;
         } else {
             targetPosition1 = 0.0;
             targetPosition2 = 0.0;

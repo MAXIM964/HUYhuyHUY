@@ -37,11 +37,7 @@ public class Koleska {
         fr.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         follower = Constants.create(hardwareMap);
-    }
-
-    // Установка начальной позиции
-    public void setStartPose(Pose pose) {
-        follower.setPose(pose);
+        follower.setPose(new Pose(13, 92, Math.toRadians(90)));
     }
 
     public void drive(double forward, double strafe, double turn) {

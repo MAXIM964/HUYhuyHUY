@@ -85,7 +85,7 @@ public class ShooterOneMotorTest extends LinearOpMode {
 
                 telemetry.addData("Servo Position", servoPosition);
 
-                shooter.sendPanelsTelemetry();
+//                shooter.sendPanelsTelemetry();
 
                 idle();
             }

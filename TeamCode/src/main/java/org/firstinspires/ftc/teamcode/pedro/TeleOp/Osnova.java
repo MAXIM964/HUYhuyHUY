@@ -1,6 +1,6 @@
+
 package org.firstinspires.ftc.teamcode.pedro.TeleOp;
 
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -16,11 +16,6 @@ public class Osnova extends OpMode {
     private Flower flower;
     private TurretTeleOp turretTeleOp;
 
-    // Начальная позиция робота
-    public static double START_X = 9;
-    public static double START_Y = 10;
-    public static double START_HEADING = 0;
-
     private boolean sostFlower = false;
 
     private boolean previousDpadUp = false;
@@ -33,26 +28,12 @@ public class Osnova extends OpMode {
         shooter.init(hardwareMap);
 
         intake = new Intake(hardwareMap);
-
         koleska = new Koleska(hardwareMap);
-
-        // ВАЖНО: задаём начальную позицию до начала движения
-        koleska.setStartPose(
-                new Pose(
-                        START_X,
-                        START_Y,
-                        Math.toRadians(START_HEADING)
-                )
-        );
-
         flower = new Flower(hardwareMap);
 
         turretTeleOp = new TurretTeleOp(hardwareMap, koleska);
 
         telemetry.addLine("Robot initialized");
-        telemetry.addData("Start X", START_X);
-        telemetry.addData("Start Y", START_Y);
-        telemetry.addData("Start Heading", START_HEADING);
         telemetry.update();
     }
 
@@ -91,7 +72,6 @@ public class Osnova extends OpMode {
                 telemetry
         );
 
-        // Обновляем локализацию
         koleska.update();
         turretTeleOp.update(gamepad1.y, telemetry);
 
@@ -140,5 +120,6 @@ public class Osnova extends OpMode {
         shooter.stop();
         intake.setPower(0);
         koleska.Stop();
+        turretTeleOp.stop();
     }
 }

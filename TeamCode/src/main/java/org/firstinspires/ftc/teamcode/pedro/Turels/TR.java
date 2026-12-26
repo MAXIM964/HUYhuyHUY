@@ -435,58 +435,58 @@ public class TR {
 
         turret.addEncoderTelemetry(telemetry);
 
-        panelsTelemetry.debug(
-                "========== TURRET MODE ==========",
-                "Center Mode: " + centerMode,
-                "Selected Hive: " + selectedHive,
-
-                "========== ODOMETRY ==========",
-                "Robot X: " + robotX,
-                "Robot Y: " + robotY,
-                "Robot Heading: " + robotHeading,
-                "Distance Hive 1: " + distanceHive1,
-                "Distance Hive 2: " + distanceHive2,
-                "Field Bearing: " + fieldBearing,
-                "Relative Angle: " + relativeAngle,
-                "Odometry Angle: " + odometryAngle,
-
-                "========== LIMELIGHT ==========",
-                "Pipeline: " + CAMERA_PIPELINE,
-                "Cluster Visible: " + cameraVisible,
-                "Cluster ID: " + detectedTagID,
-                "Detected Tags: " + detectedTagCount,
-                "Cluster Bearing: " + cameraTx,
-                "Filtered Bearing: " + filteredCameraTx,
-                "Cluster Range: " + cameraRange,
-                "Camera Correction: " + cameraCorrection,
-                "Applied Correction: " + appliedCameraCorrection,
-
-                "========== FINAL TARGET ==========",
-                "Final Angle: " + correctedAngle,
-                "Smoothed Angle: " + smoothedTurretAngle,
-                "Current Angle: " + currentAngle,
-                "Target Angle: " + targetAngle,
-                "Turret Error: " + turretError,
-
-                "========== ANALOG INPUTS ==========",
-                "STL Voltage: " + turret.getVoltage1(),
-                "STR Voltage: " + turret.getVoltage2(),
-                "STL ADC Max: " + turret.getAdcMax1(),
-                "STR ADC Max: " + turret.getAdcMax2(),
-                "STL Raw Angle: " + turret.getRawAngle1(),
-                "STR Raw Angle: " + turret.getRawAngle2(),
-                "STL Delta: " + turret.getDeltaServo1(),
-                "STR Delta: " + turret.getDeltaServo2(),
-                "STL Turret Angle: " + turret.getSensorAngle1(),
-                "STR Turret Angle: " + turret.getSensorAngle2(),
-                "Sensor Difference: " + turret.getSensorDifference(),
-
-                "========== MOTOR ==========",
-                "Motor Output Enabled: " + Turret.ENABLE_MOTOR_OUTPUT,
-                "CR Power: " + turret.getPower(),
-                "Feedback Valid: " + turret.sensorsValid(),
-                "Ready: " + turret.ready()
-        );
+//        panelsTelemetry.debug(
+//                "========== TURRET MODE ==========",
+//                "Center Mode: " + centerMode,
+//                "Selected Hive: " + selectedHive,
+//
+//                "========== ODOMETRY ==========",
+//                "Robot X: " + robotX,
+//                "Robot Y: " + robotY,
+//                "Robot Heading: " + robotHeading,
+//                "Distance Hive 1: " + distanceHive1,
+//                "Distance Hive 2: " + distanceHive2,
+//                "Field Bearing: " + fieldBearing,
+//                "Relative Angle: " + relativeAngle,
+//                "Odometry Angle: " + odometryAngle,
+//
+//                "========== LIMELIGHT ==========",
+//                "Pipeline: " + CAMERA_PIPELINE,
+//                "Cluster Visible: " + cameraVisible,
+//                "Cluster ID: " + detectedTagID,
+//                "Detected Tags: " + detectedTagCount,
+//                "Cluster Bearing: " + cameraTx,
+//                "Filtered Bearing: " + filteredCameraTx,
+//                "Cluster Range: " + cameraRange,
+//                "Camera Correction: " + cameraCorrection,
+//                "Applied Correction: " + appliedCameraCorrection,
+//
+//                "========== FINAL TARGET ==========",
+//                "Final Angle: " + correctedAngle,
+//                "Smoothed Angle: " + smoothedTurretAngle,
+//                "Current Angle: " + currentAngle,
+//                "Target Angle: " + targetAngle,
+//                "Turret Error: " + turretError,
+//
+//                "========== ANALOG INPUTS ==========",
+//                "STL Voltage: " + turret.getVoltage1(),
+//                "STR Voltage: " + turret.getVoltage2(),
+//                "STL ADC Max: " + turret.getAdcMax1(),
+//                "STR ADC Max: " + turret.getAdcMax2(),
+//                "STL Raw Angle: " + turret.getRawAngle1(),
+//                "STR Raw Angle: " + turret.getRawAngle2(),
+//                "STL Delta: " + turret.getDeltaServo1(),
+//                "STR Delta: " + turret.getDeltaServo2(),
+//                "STL Turret Angle: " + turret.getSensorAngle1(),
+//                "STR Turret Angle: " + turret.getSensorAngle2(),
+//                "Sensor Difference: " + turret.getSensorDifference(),
+//
+//                "========== MOTOR ==========",
+//                "Motor Output Enabled: " + Turret.ENABLE_MOTOR_OUTPUT,
+//                "CR Power: " + turret.getPower(),
+//                "Feedback Valid: " + turret.sensorsValid(),
+//                "Ready: " + turret.ready()
+//        );
 
         panelsTelemetry.update(telemetry);
 

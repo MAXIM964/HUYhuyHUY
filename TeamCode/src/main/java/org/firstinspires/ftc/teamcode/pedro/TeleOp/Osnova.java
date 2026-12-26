@@ -1,16 +1,21 @@
 
 package org.firstinspires.ftc.teamcode.pedro.TeleOp;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Controllers.Subsystems.Shooter.Shooter;
+
 import org.firstinspires.ftc.teamcode.pedro.Turels.TurretTeleOp;
 
 @TeleOp(name = "Osnova")
 public class Osnova extends OpMode {
 
     private Shooter shooter;
+    private ShooterAutoLUT shooterAutoLUT;
+    private ShooterAutoLUT.Solution shooterSolution;
+
     private Intake intake;
     private Koleska koleska;
     private Flower flower;
@@ -27,6 +32,8 @@ public class Osnova extends OpMode {
         shooter = new Shooter();
         shooter.init(hardwareMap);
 
+        shooterAutoLUT = new ShooterAutoLUT();
+
         intake = new Intake(hardwareMap);
         koleska = new Koleska(hardwareMap);
         flower = new Flower(hardwareMap);
@@ -40,11 +47,44 @@ public class Osnova extends OpMode {
     @Override
     public void loop() {
 
-        double target = gamepad1.right_trigger > 0.1
-                ? Shooter.TARGET_RPM
-                : 0.0;
+        // ==============================
+        // ODOMETRY
+        // ==============================
 
-        shooter.setTargetRPM(target);
+        koleska.update();
+
+        Pose pose = koleska.getPose();
+
+        // ==============================
+        // SHOOTER AUTO LUT
+        // ==============================
+
+        boolean shooting = gamepad1.right_trigger > 0.1;
+
+        if (shooting) {
+
+            shooterSolution = shooterAutoLUT.calculate(pose);
+
+            if (shooterSolution != null &&
+                    shooterSolution.params != null) {
+
+                shooter.setShotParameters(
+                        shooterSolution.params.velocity,
+                        shooterSolution.params.servoPosition,
+                        shooterSolution.params.kP,
+                        shooterSolution.params.kV
+                );
+            }
+
+        } else {
+
+            shooterSolution = null;
+            shooter.setTargetRPM(0);
+        }
+
+        // ==============================
+        // SHOOTER SERVO
+        // ==============================
 
         boolean dpadUp = gamepad1.dpad_up;
         boolean dpadDown = gamepad1.dpad_down;
@@ -60,9 +100,17 @@ public class Osnova extends OpMode {
         previousDpadUp = dpadUp;
         previousDpadDown = dpadDown;
 
+        // ==============================
+        // SHOOTER UPDATE
+        // ==============================
+
         shooter.read();
         shooter.update();
         shooter.write();
+
+        // ==============================
+        // INTAKE
+        // ==============================
 
         intake.drive(
                 gamepad1.right_bumper,
@@ -72,8 +120,15 @@ public class Osnova extends OpMode {
                 telemetry
         );
 
-        koleska.update();
+        // ==============================
+        // TURRET
+        // ==============================
+
         turretTeleOp.update(gamepad1.y, telemetry);
+
+        // ==============================
+        // DRIVETRAIN
+        // ==============================
 
         double forward = -gamepad1.left_stick_y;
         double strafe = gamepad1.left_stick_x;
@@ -90,24 +145,66 @@ public class Osnova extends OpMode {
             koleska.drive(forward, strafe, turn);
         }
 
+        // ==============================
+        // FLOWER
+        // ==============================
+
         if (gamepad1.xWasPressed()) {
             sostFlower = !sostFlower;
             flower.drive(sostFlower);
         }
 
-        telemetry.addData("X", koleska.getPose().x());
-        telemetry.addData("Y", koleska.getPose().y());
+        // ==============================
+        // TELEMETRY
+        // ==============================
+
+        telemetry.addData("Robot X", pose.x());
+        telemetry.addData("Robot Y", pose.y());
 
         telemetry.addData(
                 "Heading",
-                Math.toDegrees(koleska.getPose().heading())
+                Math.toDegrees(pose.heading())
         );
 
+        if (shooterSolution != null) {
+
+            telemetry.addData(
+                    "Shooter Target",
+                    shooterSolution.targetName
+            );
+
+            telemetry.addData(
+                    "Distance (m)",
+                    shooterSolution.distanceMeters
+            );
+
+            telemetry.addData(
+                    "Distance (in)",
+                    shooterSolution.distanceInches
+            );
+        }
+
         telemetry.addData("Flower", sostFlower);
-        telemetry.addData("Shooter Target", shooter.getTargetRPM());
-        telemetry.addData("Shooter Current", shooter.getCurrentRPM());
-        telemetry.addData("Shooter Power", shooter.getPower());
-        telemetry.addData("Servo Position", shooter.getServoPosition());
+
+        telemetry.addData(
+                "Shooter Target RPM",
+                shooter.getTargetRPM()
+        );
+
+        telemetry.addData(
+                "Shooter Current RPM",
+                shooter.getCurrentRPM()
+        );
+
+        telemetry.addData(
+                "Shooter Power",
+                shooter.getPower()
+        );
+
+        telemetry.addData(
+                "Servo Position",
+                shooter.getServoPosition()
+        );
 
         shooter.sendPanelsTelemetry(telemetry);
 

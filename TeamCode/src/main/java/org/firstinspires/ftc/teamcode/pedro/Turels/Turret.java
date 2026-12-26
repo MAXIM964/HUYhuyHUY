@@ -416,38 +416,38 @@ public class Turret {
 
     public void addEncoderTelemetry(Telemetry telemetry) {
 
-        telemetry.addLine("========== AXON ANALOG FEEDBACK ==========");
-
-        telemetry.addData("STL Voltage", "%.4f V", getVoltage1());
-        telemetry.addData("STR Voltage", "%.4f V", getVoltage2());
-
-        telemetry.addData("STL ADC Max", "%.3f V", getAdcMax1());
-        telemetry.addData("STR ADC Max", "%.3f V", getAdcMax2());
-
-        telemetry.addData("STL Raw Angle", "%.2f deg", getRawAngle1());
-        telemetry.addData("STR Raw Angle", "%.2f deg", getRawAngle2());
-
-        telemetry.addData("STL Delta", "%.3f deg", deltaServo1);
-        telemetry.addData("STR Delta", "%.3f deg", deltaServo2);
-
-        telemetry.addLine("========== CALCULATED TURRET ANGLES ==========");
-
-        telemetry.addData("STL Turret Angle", "%.2f deg", sensorAngle1);
-        telemetry.addData("STR Turret Angle", "%.2f deg", sensorAngle2);
-
-        telemetry.addData("Average Angle", "%.2f deg", currentAngle);
-        telemetry.addData("Target Angle", "%.2f deg", targetAngle);
-        telemetry.addData("Error", "%.2f deg", targetAngle - currentAngle);
-
-        telemetry.addData("Sensor Difference", "%.2f deg", sensorDifference);
-
-        telemetry.addLine("========== MOTOR CONTROL ==========");
-
-        telemetry.addData("Motor Output Enabled", ENABLE_MOTOR_OUTPUT);
-        telemetry.addData("Motor Power", "%.3f", outputPower);
-
-        telemetry.addData("Sensors Valid", sensorsValid);
-        telemetry.addData("Initialized", initialized);
-        telemetry.addData("Ready", ready());
+//        telemetry.addLine("========== AXON ANALOG FEEDBACK ==========");
+//
+//        telemetry.addData("STL Voltage", "%.4f V", getVoltage1());
+//        telemetry.addData("STR Voltage", "%.4f V", getVoltage2());
+//
+//        telemetry.addData("STL ADC Max", "%.3f V", getAdcMax1());
+//        telemetry.addData("STR ADC Max", "%.3f V", getAdcMax2());
+//
+//        telemetry.addData("STL Raw Angle", "%.2f deg", getRawAngle1());
+//        telemetry.addData("STR Raw Angle", "%.2f deg", getRawAngle2());
+//
+//        telemetry.addData("STL Delta", "%.3f deg", deltaServo1);
+//        telemetry.addData("STR Delta", "%.3f deg", deltaServo2);
+//
+//        telemetry.addLine("========== CALCULATED TURRET ANGLES ==========");
+//
+//        telemetry.addData("STL Turret Angle", "%.2f deg", sensorAngle1);
+//        telemetry.addData("STR Turret Angle", "%.2f deg", sensorAngle2);
+//
+//        telemetry.addData("Average Angle", "%.2f deg", currentAngle);
+//        telemetry.addData("Target Angle", "%.2f deg", targetAngle);
+//        telemetry.addData("Error", "%.2f deg", targetAngle - currentAngle);
+//
+//        telemetry.addData("Sensor Difference", "%.2f deg", sensorDifference);
+//
+//        telemetry.addLine("========== MOTOR CONTROL ==========");
+//
+//        telemetry.addData("Motor Output Enabled", ENABLE_MOTOR_OUTPUT);
+//        telemetry.addData("Motor Power", "%.3f", outputPower);
+//
+//        telemetry.addData("Sensors Valid", sensorsValid);
+//        telemetry.addData("Initialized", initialized);
+//        telemetry.addData("Ready", ready());
     }
 }

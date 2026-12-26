@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.pedro.Controllers.Subsystems.Shooter.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Turels.TurretTeleOp;
 
-@TeleOp(name = "RedOsnova")
+@TeleOp(name = "Osnova")
 public class Osnova extends OpMode {
 
     private Shooter shooter;

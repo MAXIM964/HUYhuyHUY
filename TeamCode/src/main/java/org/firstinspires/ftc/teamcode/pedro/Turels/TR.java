@@ -1,4 +1,3 @@
-
 package org.firstinspires.ftc.teamcode.pedro.Turels;
 
 import com.bylazar.configurables.annotations.Configurable;
@@ -25,7 +24,7 @@ public class TR {
     public static double SWITCH_MARGIN = 0.0;
 
     // ODOMETRY
-    public static double ANGLE_OFFSET = 0;
+    public static double ANGLE_OFFSET = 5;
     public static double ANGLE_SIGN = 1.0;
 
     public static double X_COMPENSATION = 0.2;

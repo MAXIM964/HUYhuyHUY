@@ -37,8 +37,8 @@ public class Turret {
     public static double SERVO_2_POWER_SIGN = 1.0;
 
     // TURRET LIMITS
-    public static double MIN_ANGLE = -120;
-    public static double MAX_ANGLE = 120;
+    public static double MIN_ANGLE = -90;
+    public static double MAX_ANGLE = 90;
 
     // SAFETY
     // Keep false during the first sensor test.

@@ -21,7 +21,7 @@ public class Shooter {
 
     public static double kP = 0.0025;
     public static double kS = 0.12;
-    public static double kV = 0.000275;
+    public static double kV = 0.000265;
 
     public static double MAX_RPM = 3200;
     public static double RAMP_RPM_PER_SEC = 2900;

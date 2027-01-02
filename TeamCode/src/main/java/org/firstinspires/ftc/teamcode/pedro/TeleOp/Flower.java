@@ -9,8 +9,8 @@ public class Flower {
     public double currentPosition1 = 0.6;
     public double currentPosition2 = 0.6;
 
-    double targetPosition1 = 0.0;
-    double targetPosition2 = 0.0;
+    double targetPosition1 = 0.05;
+    double targetPosition2 = 0.05;
 
 
 
@@ -31,8 +31,8 @@ public class Flower {
             targetPosition1 = 0.6;
             targetPosition2 = 0.6;
         } else {
-            targetPosition1 = 0.0;
-            targetPosition2 = 0.0;
+            targetPosition1 = 0.05;
+            targetPosition2 = 0.05;
         }
 
         servo1.setPosition(targetPosition1);

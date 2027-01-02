@@ -44,6 +44,10 @@ public class Intake {
         motor2.setPower(power);
     }
 
+    public void setPower2(double power) {
+        motor2.setPower(power);
+    }
+
     public void drive(boolean right_bumper, boolean left_bumper, double fix, boolean fix2, Telemetry telemetry) {
         if (right_bumper && !left_bumper) {
             motor.setPower(1);

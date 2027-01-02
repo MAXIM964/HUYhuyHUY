@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.pedro.Controllers.Subsystems.Shooter.Shoot
 
 import org.firstinspires.ftc.teamcode.pedro.Turels.TurretTeleOp;
 
-@TeleOp(name = "Osnova")
+@TeleOp(name = "BlueOsnova")
 public class Osnova extends OpMode {
 
     private Shooter shooter;

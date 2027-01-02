@@ -74,10 +74,10 @@ public class Constants {
                 c.linearBrakeCoefficients.set(Matrix.diag(0.17293312380689513, 0.09140183250108236));
                 c.quadraticBrakeCoefficients.set(Matrix.diag(0.001636007140780434, 0.002147153296154058));
 
-                c.maxAchievableForwardVelocity.set(83.21631419425333);
-                c.maxAchievableStrafeVelocity.set(63.09957066977912);
-                c.naturalForwardDeceleration.set(26.889255875619117);
-                c.naturalStrafeDeceleration.set(73.50947735237563);
+                c.maxAchievableForwardVelocity.set(99.21631419425333);
+                c.maxAchievableStrafeVelocity.set(99.09957066977912);
+                c.naturalForwardDeceleration.set(99.889255875619117);
+                c.naturalStrafeDeceleration.set(99.50947735237563);
             }
     );
 }

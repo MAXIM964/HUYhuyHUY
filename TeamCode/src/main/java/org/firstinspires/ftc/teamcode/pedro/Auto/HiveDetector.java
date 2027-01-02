@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.pedro.Auto;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
@@ -13,15 +14,16 @@ public class HiveDetector {
     }
 
     private static final int CAMERA_PIPELINE = 1;
-    private static final int TARGET_CLUSTER_ID = 38;
+    private static final int CAMERA_ALLIANCE = 1;
+    private static final int TARGET_CLUSTER_ID = 30;
 
-    private static final int REQUIRED_FRAMES = 5;
     private static final double FLIPPED_ROLL = 90.0;
 
     private final Limelight3A limelight;
 
-    private int uprightFrames = 0;
-    private int flippedFrames = 0;
+    private double lastRoll = 0;
+    private int lastClusterID = -1;
+    private int lastTagCount = 0;
 
     private HiveState state = HiveState.UNKNOWN;
 
@@ -36,7 +38,16 @@ public class HiveDetector {
         limelight.pipelineSwitch(CAMERA_PIPELINE);
 
         limelight.updatePythonInputs(
-                new double[]{1, 1, 30, 0, 0, 0, 0, 0}
+                new double[]{
+                        1,
+                        CAMERA_ALLIANCE,
+                        TARGET_CLUSTER_ID,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                }
         );
 
         limelight.start();
@@ -46,59 +57,53 @@ public class HiveDetector {
 
         LLResult result = limelight.getLatestResult();
 
-        if (result == null) {
-            resetFrames();
+        if (result == null || !result.isValid()) {
+            state = HiveState.UNKNOWN;
             return state;
         }
 
         double[] output = result.getPythonOutput();
 
         if (output == null || output.length < 8) {
-            resetFrames();
+            state = HiveState.UNKNOWN;
             return state;
         }
 
-        int clusterID = (int) output[0];
-        int tagCount = (int) output[1];
-        double roll = output[7];
+        lastClusterID = (int) output[0];
+        lastTagCount = (int) output[1];
+        lastRoll = output[7];
 
-        if (clusterID != TARGET_CLUSTER_ID
-                || tagCount < 1
-                || !Double.isFinite(roll)) {
+        if (lastClusterID != TARGET_CLUSTER_ID
+                || lastTagCount < 1
+                || !Double.isFinite(lastRoll)) {
 
-            resetFrames();
+            state = HiveState.UNKNOWN;
             return state;
         }
 
-        if (Math.abs(roll) >= FLIPPED_ROLL) {
-
-            flippedFrames++;
-            uprightFrames = 0;
-
-            if (flippedFrames >= REQUIRED_FRAMES) {
-                state = HiveState.FLIPPED;
-            }
-
+        if (Math.abs(lastRoll) >= FLIPPED_ROLL) {
+            state = HiveState.FLIPPED;
         } else {
-
-            uprightFrames++;
-            flippedFrames = 0;
-
-            if (uprightFrames >= REQUIRED_FRAMES) {
-                state = HiveState.UPRIGHT;
-            }
+            state = HiveState.UPRIGHT;
         }
 
         return state;
-    }
-
-    private void resetFrames() {
-        uprightFrames = 0;
-        flippedFrames = 0;
     }
 
     public HiveState getState() {
         return state;
+    }
+
+    public double getLastRoll() {
+        return lastRoll;
+    }
+
+    public int getLastClusterID() {
+        return lastClusterID;
+    }
+
+    public int getLastTagCount() {
+        return lastTagCount;
     }
 
     public void stop() {
